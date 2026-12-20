@@ -1,0 +1,12 @@
+\section{Introduction}
+\label{sec:introduction}
+
+Climate data analysis plays an important role in understanding weather patterns, environmental conditions, and climate variability over time. Climate variables such as temperature, precipitation, and wind speed provide valuable information about atmospheric conditions. Analysing their statistical characteristics helps identify distributional patterns and understand variations in daily climate observations.
+
+Singapore experiences a tropical climate characterised by consistently warm temperatures and rainfall throughout the year. Variations in temperature, precipitation, and wind speed reflect changes in atmospheric and seasonal conditions. Statistical modelling provides a systematic approach to describing these climate variables through probability distributions and estimating the behaviour of their observations.
+
+In this study, daily climate data for Singapore were obtained from NASA Earthdata through the Giovanni platform using the GLDAS\_CLSM025\_D V2.0 dataset. The dataset covers the period from 1 January 1990 to 30 December 2014 and consists of 9,130 daily observations. Three climate variables are examined: temperature, precipitation, and wind speed. The variables are modelled using the Normal, Gamma, and Weibull distributions, respectively, to represent their different statistical characteristics.
+
+Maximum Likelihood Estimation (MLE) is applied to estimate the unknown parameters of the selected probability distributions. The precision of these estimates is further examined using Fisher Information, standard errors, and both Wald and Profile Likelihood confidence intervals. Model adequacy is assessed through graphical diagnostics, including fitted density curves, Q-Q plots, and comparisons between empirical and theoretical cumulative distribution functions. Temporal dependence in the daily observations is also examined using autocorrelation diagnostics.
+
+Furthermore, an interactive R Shiny application, known as the ASEAN Climate MLE Explorer, is developed to integrate data exploration, parameter estimation, likelihood surface visualisation, and statistical diagnostics. Overall, this study demonstrates the application of computational statistical methods in modelling climate data and evaluating the uncertainty and suitability of the selected probability distributions.
