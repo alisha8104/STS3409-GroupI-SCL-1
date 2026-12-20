@@ -1,0 +1,14 @@
+\section{Discussion and Conclusion}
+\label{sec:conclusion}
+
+The results provide insights into the statistical characteristics of daily climate conditions in Singapore. The estimated Normal mean temperature of 300.859 K (approximately 27.71$^\circ$C) indicates a warm average daily temperature, while the standard deviation of 0.752 K suggests relatively small variation around the mean. This is consistent with the relatively stable temperature conditions typically associated with a tropical climate.
+
+For precipitation, the Gamma distribution was fitted to the 7,081 positive observations, representing approximately 77.56\% of the daily records. The remaining 22.44\% of observations were zero, indicating days without recorded precipitation. The Weibull distribution was used to model wind speed, with an estimated shape parameter of 2.984 and scale parameter of 2.059 m/s. These estimates describe the distributional characteristics of daily wind speed observations.
+
+The goodness-of-fit diagnostics showed that the selected distributions provided reasonable approximations to the observed climate data. However, deviations in the tails of the Q-Q plots indicate that the fitted distributions may not fully capture all characteristics of the observations. Therefore, the selected models should be interpreted as useful statistical representations rather than perfect descriptions of the climate variables.
+
+The Ljung--Box test revealed significant autocorrelation in all three climate variables. This suggests that daily observations are temporally dependent and that the independence assumption underlying conventional likelihood-based inference should be considered cautiously. The presence of temporal dependence is an important limitation when interpreting the estimated parameters and their associated confidence intervals.
+
+The ASEAN Climate MLE Explorer Shiny application provides an interactive platform for exploring the climate dataset, estimating distribution parameters, visualising likelihood surfaces, and examining statistical inference and diagnostic results.
+
+In conclusion, this study demonstrates the application of Maximum Likelihood Estimation, Fisher Information, confidence intervals, and graphical diagnostics in analysing daily climate data. The findings describe the distributional characteristics of temperature, precipitation, and wind speed in Singapore, while the observed tail deviations and temporal dependence highlight considerations for further statistical modelling.

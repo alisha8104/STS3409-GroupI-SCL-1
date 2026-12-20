@@ -1,0 +1,203 @@
+\section{Data and Methodology}
+\label{sec:methodology}
+
+\subsection{Data Acquisition and Description}
+
+The daily climate dataset for Singapore was obtained from NASA Earthdata through the Giovanni platform using the GLDAS\_CLSM025\_D V2.0 dataset. The study covers the period from 1 January 1990 to 30 December 2014, comprising 9,130 daily observations.
+
+Three climate variables were analysed: temperature, precipitation, and wind speed. Temperature is measured in Kelvin (K), precipitation is recorded as a rate in kilograms per square metre per second (kg m$^{-2}$ s$^{-1}$), and wind speed is measured in metres per second (m/s).
+
+\subsection{Data Preprocessing}
+
+Data preprocessing was performed using R. The date variable was converted into Date format, and the dataset was checked for missing values and consistency. The final cleaned dataset contained 9,130 observations with no missing values, and the original measurement units were retained.
+
+Precipitation consisted of 2,049 zero observations (22.44\%) and 7,081 positive observations (77.56\%). Since the Gamma distribution is defined for positive values, only positive precipitation observations were used for Gamma parameter estimation. Zero observations were retained for exploratory analysis and rainfall occurrence assessment.
+
+\subsection{Probability Distribution Selection}
+
+Three probability distributions were considered: Normal, Gamma, and Weibull. The Normal distribution was used as the primary model for temperature, Gamma for positive precipitation, and Weibull for wind speed. These choices consider the measurement domain and distributional characteristics of the respective variables.
+
+The Shiny dashboard also allows users to explore different combinations of variables and distributions. This enables comparison of parameter estimates, log-likelihood values, score functions, and likelihood surfaces under alternative distributional assumptions.
+
+\subsection{Maximum Likelihood Estimation}
+
+Maximum Likelihood Estimation (MLE) is used to estimate unknown distribution parameters from observed data. Let $X_1,\ldots,X_n$ be observations from a probability density function $f(x;\boldsymbol{\theta})$, where $\boldsymbol{\theta}$ is the parameter vector.
+
+Assuming independent observations, the likelihood and log-likelihood functions are
+
+\begin{equation}
+L(\boldsymbol{\theta})
+=\prod_{i=1}^{n}f(x_i;\boldsymbol{\theta}),
+\qquad
+\ell(\boldsymbol{\theta})
+=\sum_{i=1}^{n}\log f(x_i;\boldsymbol{\theta}).
+\end{equation}
+
+The maximum likelihood estimator is
+
+\begin{equation}
+\widehat{\boldsymbol{\theta}}
+=\arg\max_{\boldsymbol{\theta}}\ell(\boldsymbol{\theta}).
+\end{equation}
+
+The score equations are obtained by differentiating the log-likelihood with respect to each parameter:
+
+\begin{equation}
+\frac{\partial\ell(\boldsymbol{\theta})}
+{\partial\theta_j}=0.
+\end{equation}
+
+In this study, numerical optimisation in R is performed by minimising the negative log-likelihood using the \texttt{optim()} function.
+
+\subsubsection{Normal Distribution for Temperature}
+
+For temperature observations, the Normal distribution has mean $\mu$ and standard deviation $\sigma>0$, with density
+
+\begin{equation}
+f(x;\mu,\sigma)
+=\frac{1}{\sqrt{2\pi}\sigma}
+\exp\left[-\frac{(x-\mu)^2}{2\sigma^2}\right].
+\end{equation}
+
+Its log-likelihood function is
+
+\begin{equation}
+\ell(\mu,\sigma)
+=-\frac{n}{2}\log(2\pi)-n\log\sigma
+-\frac{1}{2\sigma^2}\sum_{i=1}^{n}(x_i-\mu)^2.
+\end{equation}
+
+The corresponding score functions are
+
+\begin{align}
+\frac{\partial\ell}{\partial\mu}
+&=\frac{1}{\sigma^2}\sum_{i=1}^{n}(x_i-\mu),\\
+\frac{\partial\ell}{\partial\sigma}
+&=-\frac{n}{\sigma}
++\frac{1}{\sigma^3}\sum_{i=1}^{n}(x_i-\mu)^2.
+\end{align}
+
+\subsubsection{Gamma Distribution for Precipitation}
+
+Positive precipitation observations are modelled using the Gamma distribution with shape parameter $\alpha>0$ and rate parameter $\beta>0$. Its density is
+
+\begin{equation}
+f(x;\alpha,\beta)
+=\frac{\beta^\alpha}{\Gamma(\alpha)}
+x^{\alpha-1}e^{-\beta x},
+\qquad x>0.
+\end{equation}
+
+The log-likelihood function is
+
+\begin{equation}
+\begin{aligned}
+\ell(\alpha,\beta)
+={}&n\alpha\log\beta-n\log\Gamma(\alpha)\\
+&+(\alpha-1)\sum_{i=1}^{n}\log x_i
+-\beta\sum_{i=1}^{n}x_i.
+\end{aligned}
+\end{equation}
+
+The score functions are
+
+\begin{align}
+\frac{\partial\ell}{\partial\alpha}
+&=n\log\beta-n\psi(\alpha)
++\sum_{i=1}^{n}\log x_i,\\
+\frac{\partial\ell}{\partial\beta}
+&=\frac{n\alpha}{\beta}-\sum_{i=1}^{n}x_i,
+\end{align}
+
+where $\psi(\alpha)$ is the digamma function.
+
+\subsubsection{Weibull Distribution for Wind Speed}
+
+Wind speed is modelled using the Weibull distribution with shape parameter $k>0$ and scale parameter $\lambda>0$. Its density is
+
+\begin{equation}
+f(x;k,\lambda)
+=\frac{k}{\lambda}
+\left(\frac{x}{\lambda}\right)^{k-1}
+\exp\left[-\left(\frac{x}{\lambda}\right)^k\right],
+\qquad x>0.
+\end{equation}
+
+The log-likelihood function is
+
+\begin{equation}
+\begin{aligned}
+\ell(k,\lambda)
+={}&n\log k-nk\log\lambda
++(k-1)\sum_{i=1}^{n}\log x_i\\
+&-\sum_{i=1}^{n}\left(\frac{x_i}{\lambda}\right)^k.
+\end{aligned}
+\end{equation}
+
+The score functions are
+
+\begin{align}
+\frac{\partial\ell}{\partial k}
+={}&\frac{n}{k}-n\log\lambda+\sum_{i=1}^{n}\log x_i\\
+&-\sum_{i=1}^{n}
+\left(\frac{x_i}{\lambda}\right)^k
+\log\left(\frac{x_i}{\lambda}\right),\\
+\frac{\partial\ell}{\partial\lambda}
+={}&-\frac{nk}{\lambda}
++\frac{k}{\lambda}\sum_{i=1}^{n}
+\left(\frac{x_i}{\lambda}\right)^k.
+\end{align}
+
+The parameters of all three distributions are estimated numerically by maximising their respective log-likelihood functions.
+
+\subsection{Fisher Information and Confidence Intervals}
+
+Fisher Information describes the information provided by the observations about the unknown parameters. The information matrix is denoted by $I(\boldsymbol{\theta})$, and its inverse provides an approximation to the variance-covariance matrix of the MLE:
+
+\begin{equation}
+\widehat{\operatorname{Var}}(\widehat{\boldsymbol{\theta}})
+=I(\widehat{\boldsymbol{\theta}})^{-1}.
+\end{equation}
+
+The standard error of parameter estimate $\widehat{\theta}_j$ is
+
+\begin{equation}
+SE(\widehat{\theta}_j)
+=\sqrt{\left[I(\widehat{\boldsymbol{\theta}})^{-1}\right]_{jj}}.
+\end{equation}
+
+Two methods are used to construct 95\% confidence intervals. The Wald confidence interval is
+
+\begin{equation}
+\widehat{\theta}_j
+\pm 1.96SE(\widehat{\theta}_j).
+\end{equation}
+
+The Profile Likelihood confidence interval is obtained by fixing the parameter of interest and maximising the log-likelihood over the remaining parameters. Its confidence limits satisfy
+
+\begin{equation}
+2\left[\ell(\widehat{\boldsymbol{\theta}})
+-\ell_p(\theta_j)\right]
+\leq \chi^2_{1,0.95},
+\end{equation}
+
+where $\ell_p(\theta_j)$ is the profile log-likelihood. Both methods are used to examine parameter uncertainty.
+
+\subsection{Temporal Dependence and Model Diagnostics}
+
+Daily climate observations may exhibit temporal dependence and seasonal patterns. Autocorrelation plots and the Ljung--Box test are therefore used to examine serial dependence. The test evaluates the null hypothesis that autocorrelations up to a specified lag are jointly zero.
+
+Model diagnostics also include fitted density curves, Q-Q plots, and comparisons between empirical and theoretical cumulative distribution functions. These methods help assess how well the selected distributions describe the observed climate variables.
+
+\subsection{Shiny Dashboard Development}
+
+The ASEAN Climate MLE Explorer was developed using R and the Shiny framework. It consists of four main components:
+
+\begin{enumerate}
+    \item \textbf{Data Explorer:} Displays summary statistics, time-series plots, histograms, monthly patterns, and autocorrelation plots.
+    \item \textbf{MLE Engine:} Allows users to select variables and distributions and examine parameter estimates, log-likelihood values, and score functions.
+    \item \textbf{Likelihood Surfaces:} Provides contour plots and interactive three-dimensional visualisations of the log-likelihood function.
+    \item \textbf{Inference and Diagnostics:} Presents Fisher Information, standard errors, confidence intervals, fitted density curves, Q-Q plots, and empirical versus theoretical cumulative distribution functions.
+\end{enumerate}
+
+The dashboard integrates the statistical procedures into an interactive platform for exploring climate data and examining the MLE results.
