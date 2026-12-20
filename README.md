@@ -15,7 +15,8 @@ The project also includes an interactive Shiny dashboard for exploring the clima
   - `3_singapore_ui.R` – Dashboard user interface.
   - `4_singapore_server.R` – Dashboard server functions.
   - `app.R` – Main application file.
-- **Presentation/** – Group presentation slides.
+- **Presentation/** – Final group presentation slides in PDF format.
+  - `Slide_Group_I_SCL1.pdf` – Slides for STS3409 Group Assignment 1.
 -  **Report/** – Final group assignment report in PDF format.
   - **GROUP_I_SCL_CODING/** – LaTeX source code used to prepare the report in Overleaf.
     - `01_introduction.tex` – Introduction section.
