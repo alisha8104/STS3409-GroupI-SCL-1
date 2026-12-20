@@ -15,6 +15,7 @@ The project also includes an interactive Shiny dashboard for exploring the clima
   - `3_singapore_ui.R` – Dashboard user interface.
   - `4_singapore_server.R` – Dashboard server functions.
   - `app.R` – Main application file.
+- **Presentation/** – Group presentation slides.
 -  **Report/** – Final group assignment report in PDF format.
   - **GROUP_I_SCL_CODING/** – LaTeX source code used to prepare the report in Overleaf.
     - `01_introduction.tex` – Introduction section.
@@ -25,7 +26,6 @@ The project also includes an interactive Shiny dashboard for exploring the clima
     - `main.tex` – Main LaTeX file used to compile the complete report.
     - `upm logo.png` – UPM logo used in the report.
   - `Report_Group_I_SCL 1.pdf` – Compiled final report.
-- **Presentation/** – Group presentation slides.
 
 ### How to Run the Shiny Dashboard
 
